@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passport Information Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f7f9fc; color: #333; }
+        .form-container { background-color: #ffffff; border-radius: 8px; overflow: hidden; border: 1px solid #ddd; }
+        .header-bg { background-color: #21306e; }
+        .text-form-label { font-size: 0.8rem; font-weight: 600; color: #333; }
+        .input-border { border: 1px solid #ccc; border-radius: 4px; }
+        .dashed-box { border: 2px dashed #bbb; border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .dashed-box-title { color: #666; margin-bottom: 1rem; display: inline-block; background-color: white; padding: 0 0.5rem; font-size: 0.8rem; position: relative; top: -2.2rem; margin-left: 0.5rem; }
+        .passport-photo-box { border: 2px dashed #999; color: #777; }
+        .preview-field { background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 4px; padding: 0.25rem 0.5rem; font-size: 0.875rem; color: #111; min-height: 28px; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+        <div class="form-container shadow-xl">
+            
+            <div class="header-bg p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b-2 border-dashed border-white/30">
+                <div class="flex items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-extrabold tracking-tight">PASSPORT FORM</h1>
+                        <p class="text-xs opacity-70">Complete Information For Processing</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <div class="passport-photo-box w-28 h-36 flex items-center justify-center mt-4 border-2 border-dashed border-sky-300 bg-white">
+                        <img id="form-image-preview" src="" alt="Passport Photo" class="hidden w-full h-full object-cover">
+                        <span id="form-image-placeholder" class="text-[10px]">Attach Photo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 md:p-12">
+                
+                <div id="input-mode">
+                    <h2 class="text-4xl font-extrabold text-center text-blue-900 tracking-tighter mb-12">Passport Information</h2>
+                    <form id="passport-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">First Name :</label><input type="text" id="firstName" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Sure Name :</label><input type="text" id="surname" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Father's Name :</label><input type="text" id="fatherName" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Mother's Name :</label><input type="text" id="motherName" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Birth Date :</label><input type="date" id="dob" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-4 text-sm col-span-1 md:col-span-1">
+                                <label class="text-form-label">Gender :</label>
+                                <label class="inline-flex items-center gap-2"><input type="radio" name="gender" value="Male" class="w-4 h-4" required> Male</label>
+                                <label class="inline-flex items-center gap-2"><input type="radio" name="gender" value="Female" class="w-4 h-4"> Female</label>
+                            </div>
+                        </div>
+
+                        <div class="dashed-box">
+                            <span class="dashed-box-title">Present Address</span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+                                <div class="flex items-center gap-2"><label class="text-form-label">Division :</label><input type="text" id="presentAddress" required class="flex-grow p-1 input-border text-sm"></div>
+                                <div class="flex items-center gap-2"><label class="text-form-label">District :</label><input type="text" id="presentDistrict" required class="flex-grow p-1 input-border text-sm"></div>
+                                <div class="md:col-span-2 flex items-center gap-2"><label class="text-form-label">Address :</label><input type="text" id="presentDetailed" required class="flex-grow p-1 input-border text-sm"></div>
+                            </div>
+                        </div>
+
+                        <div class="dashed-box">
+                            <span class="dashed-box-title">Permanent Address</span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+                                <div class="flex items-center gap-2"><label class="text-form-label">Division :</label><input type="text" id="permanentAddress" required class="flex-grow p-1 input-border text-sm"></div>
+                                <div class="flex items-center gap-2"><label class="text-form-label">District :</label><input type="text" id="permanentDistrict" required class="flex-grow p-1 input-border text-sm"></div>
+                                <div class="md:col-span-2 flex items-center gap-2"><label class="text-form-label">Address :</label><input type="text" id="permanentDetailed" required class="flex-grow p-1 input-border text-sm"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Place of Birth :</label><input type="text" id="placeOfBirth" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Date of Expiry :</label><input type="date" id="expiry" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">NID No :</label><input type="text" id="nid" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Passport No :</label><input type="text" id="passportNo" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Phone No :</label><input type="tel" id="phone" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Email :</label><input type="email" id="email" required class="flex-grow p-1 input-border text-sm"></div>
+                            <div class="md:col-span-2 flex items-center gap-2">
+                                <label class="text-form-label min-w-[60px]">Passport Size Image :</label>
+                                <input type="file" id="imageInput" accept="image/*" required class="flex-grow p-1 input-border text-sm">
+                            </div>
+                            <div class="md:col-span-2 flex items-center gap-2">
+                                <label class="text-form-label min-w-[60px]">Passport Copy(Image) :</label>
+                                <input type="file" id="passportCopyInput" accept="image/*" required class="flex-grow p-1 input-border text-sm">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-700 text-white font-semibold py-3 rounded hover:bg-blue-800 transition duration-150 uppercase tracking-wide">Submit</button>
+                    </form>
+                </div>
+
+                <div id="preview-mode" class="hidden space-y-6">
+                    <h2 class="text-4xl font-extrabold text-center text-gray-800 tracking-tighter mb-12">Review Information</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">First Name :</label><div id="p-firstName" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Sure Name :</label><div id="p-surname" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Father's Name :</label><div id="p-fatherName" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Mother's Name :</label><div id="p-motherName" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Birth Date :</label><div id="p-dob" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-4 text-sm col-span-1 md:col-span-1">
+                            <label class="text-form-label">Gender :</label>
+                            <div id="p-gender" class="flex-grow preview-field"></div>
+                        </div>
+                    </div>
+
+                    <div class="dashed-box">
+                        <span class="dashed-box-title">Present Address</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+                            <div class="flex items-center gap-2"><label class="text-form-label">Division :</label><div id="p-presentAddress" class="flex-grow preview-field"></div></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label">District :</label><div id="p-presentDistrict" class="flex-grow preview-field"></div></div>
+                            <div class="md:col-span-2 flex items-center gap-2"><label class="text-form-label">Address :</label><div id="p-presentDetailed" class="flex-grow preview-field"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="dashed-box">
+                        <span class="dashed-box-title">Permanent Address</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
+                            <div class="flex items-center gap-2"><label class="text-form-label">Division :</label><div id="p-permanentAddress" class="flex-grow preview-field"></div></div>
+                            <div class="flex items-center gap-2"><label class="text-form-label">District :</label><div id="p-permanentDistrict" class="flex-grow preview-field"></div></div>
+                            <div class="md:col-span-2 flex items-center gap-2"><label class="text-form-label">Address :</label><div id="p-permanentDetailed" class="flex-grow preview-field"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Place of Birth :</label><div id="p-placeOfBirth" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Date of Expiry :</label><div id="p-expiry" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">NID No :</label><div id="p-nid" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Passport No :</label><div id="p-passportNo" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Phone No :</label><div id="p-phone" class="flex-grow preview-field"></div></div>
+                        <div class="flex items-center gap-2"><label class="text-form-label min-w-[120px]">Email :</label><div id="p-email" class="flex-grow preview-field"></div></div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="text-form-label block mb-2">Uploaded Passport Copy :</label>
+                        <img id="p-passportCopyPreview" src="" alt="Passport Copy" class="hidden w-64 h-auto border-2 border-dashed border-gray-300 rounded-md">
+                    </div>
+
+                    <div id="action-buttons" class="grid grid-cols-2 gap-4 pt-4">
+                        <button id="edit-btn" class="bg-gray-600 text-white font-semibold py-3 rounded hover:bg-gray-700 transition duration-150 uppercase tracking-wide">Edit</button>
+                        <button id="save-btn" class="bg-green-600 text-white font-semibold py-3 rounded hover:bg-green-700 transition duration-150 uppercase tracking-wide">Save</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('passport-form');
+        const inputMode = document.getElementById('input-mode');
+        const previewMode = document.getElementById('preview-mode');
+        const editBtn = document.getElementById('edit-btn');
+        const saveBtn = document.getElementById('save-btn');
+        const actionButtons = document.getElementById('action-buttons');
+        
+        const imageInput = document.getElementById('imageInput');
+        const headerImagePreview = document.getElementById('form-image-preview');
+        const headerPlaceholder = document.getElementById('form-image-placeholder');
+        
+        const passportCopyInput = document.getElementById('passportCopyInput');
+        const pPassportCopyPreview = document.getElementById('p-passportCopyPreview');
+
+        // Main Profile Image Preview
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    headerImagePreview.src = event.target.result;
+                    headerImagePreview.classList.remove('hidden');
+                    headerPlaceholder.classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fields = ['firstName', 'surname', 'fatherName', 'motherName', 'dob', 'presentAddress', 'presentDistrict', 'presentDetailed', 'permanentAddress', 'permanentDistrict', 'permanentDetailed', 'placeOfBirth', 'expiry', 'nid', 'passportNo', 'phone', 'email'];
+            
+            fields.forEach(field => {
+                document.getElementById('p-' + field).textContent = document.getElementById(field).value;
+            });
+
+            const selectedGender = document.querySelector('input[name="gender"]:checked');
+            if (selectedGender) document.getElementById('p-gender').textContent = selectedGender.value;
+
+            // Handle Passport Copy Preview
+            const copyFile = passportCopyInput.files[0];
+            if (copyFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    pPassportCopyPreview.src = e.target.result;
+                    pPassportCopyPreview.classList.remove('hidden');
+                }
+                reader.readAsDataURL(copyFile);
+            }
+
+            inputMode.classList.add('hidden');
+            previewMode.classList.remove('hidden');
+            actionButtons.classList.remove('hidden');
+        });
+
+        editBtn.addEventListener('click', () => {
+            previewMode.classList.add('hidden');
+            inputMode.classList.remove('hidden');
+        });
+
+        saveBtn.addEventListener('click', () => {
+            actionButtons.classList.add('hidden');
+            alert('Data saved successfully!');
+        });
+    </script>
+</body>
+</html>
